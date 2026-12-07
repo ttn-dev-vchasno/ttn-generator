@@ -456,16 +456,114 @@ body{background:var(--bg);color:var(--text)}
 .star{color:var(--danger)}
 
 .toast{background:var(--accent);color:#fff}
+
+/* ===== Новорічна шапка ===== */
+.topbar{height:72px;overflow:hidden}
+.topbar .logo,.topbar .tabs{position:relative;z-index:2}
+.xmas-logo{width:42px;height:auto;border-radius:0;margin-top:-6px}
+.topbar .tab.xmas-tab,.topbar .tab.xmas-tab.active{background:none;padding:0;border-radius:0;box-shadow:none}
+.xmas-scene{display:block;width:340px;height:72px;overflow:visible}
+.xmas-tab:hover .xmas-scene{transform:translateY(-2px);transition:transform .2s}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+.snow .flake{position:absolute;color:#8F80F0;animation:flake-fall 6s ease-in-out infinite alternate}
+@keyframes flake-fall{from{transform:translateY(-4px) rotate(0)}to{transform:translateY(6px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.snow .flake{animation:none}}
+@media (min-width:1101px){.layout{height:calc(100vh - 72px)}}
+@media (max-width:600px){.xmas-scene{width:220px;height:auto}.xmas-logo{width:36px}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="logo"><svg class="logo-mark" viewBox="0 0 60 60" role="img" aria-label="Вчасно"><circle cx="30" cy="30" r="30" fill="#AB9EFF"/><path d="M28.7 19.2A11 11 0 1 0 38.4 21.6L30 31.6L25.9 28" fill="none" stroke="#252D3D" stroke-width="3.4" stroke-linejoin="round"/></svg>Вчасно.ТТН <small>JSON генератор</small></div>
+  <div class="logo"><img class="logo-mark xmas-logo" src="data:image/png;base64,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" alt="Вчасно">Вчасно.ТТН <small>JSON генератор</small></div>
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="ttn">ТТН V3</button>
+    <button class="tab active xmas-tab" data-tab="ttn" title="ТТН V3"><svg class="xmas-scene" viewBox="0 0 340 72" role="img" aria-label="ТТН V3">
+  <defs>
+    <linearGradient id="xs-sleigh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E5484D"/><stop offset="1" stop-color="#B42B32"/></linearGradient>
+    <linearGradient id="xs-box" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6C56DA"/><stop offset="1" stop-color="#5B45C9"/></linearGradient>
+    <g id="xs-deer">
+      <!-- legs (gallop) -->
+      <path d="M8 30 L2 40 M12 31 L9 42 M30 30 L36 39 M34 29 L42 36" stroke="#7A4A2B" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- body -->
+      <ellipse cx="21" cy="25" rx="16" ry="8" fill="#A86A3E"/>
+      <ellipse cx="21" cy="28" rx="10" ry="4" fill="#E9D2B4" opacity=".9"/>
+      <!-- tail -->
+      <path d="M5 22 q-5 -3 -4 -7 q4 1 6 5z" fill="#E9D2B4"/>
+      <!-- neck + head -->
+      <path d="M32 21 Q38 12 41 8" stroke="#A86A3E" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <ellipse cx="44" cy="7" rx="7" ry="5" fill="#A86A3E"/>
+      <ellipse cx="50" cy="9" rx="3.4" ry="2.6" fill="#C08257"/>
+      <circle cx="44" cy="5.5" r="1.2" fill="#252D3D"/>
+      <!-- ear -->
+      <path d="M39 4 l-5 -2 l4 4z" fill="#7A4A2B"/>
+      <!-- antlers -->
+      <path d="M41 2 Q39 -6 34 -9 M38 -4 Q34 -5 32 -3 M44 1 Q46 -7 51 -9 M47 -4 Q50 -3 52 -1" stroke="#7A4A2B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <!-- harness collar -->
+      <path d="M33 17 q4 6 0 11" stroke="#B42B32" stroke-width="2.4" fill="none"/>
+      <circle cx="35.4" cy="22.5" r="1.5" fill="#F5C542"/>
+    </g>
+  </defs>
+
+  <!-- trail of sparkles behind sleigh -->
+  <g fill="#AB9EFF" opacity=".75">
+    <circle cx="6" cy="52" r="1.6"/><circle cx="14" cy="46" r="1.2"/><circle cx="20" cy="56" r="1.4"/>
+    <path d="M28 49 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z"/>
+  </g>
+
+  <!-- reins -->
+  <path d="M120 40 Q170 30 214 33 M120 40 Q205 44 262 33" stroke="#7A4A2B" stroke-width="1.3" fill="none"/>
+
+  <!-- SLEIGH -->
+  <g>
+    <!-- runner -->
+    <path d="M36 64 H120 q12 0 12 -10" stroke="#E1A82B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M50 64 v-8 M106 64 v-8" stroke="#E1A82B" stroke-width="2.4"/>
+    <!-- Santa (behind the box, sitting at the front) -->
+    <g>
+      <rect x="96" y="30" width="20" height="20" rx="7" fill="#D93A40"/>
+      <circle cx="107" cy="24" r="8" fill="#F6CDB2"/>
+      <!-- beard -->
+      <path d="M99 25 q8 14 16 0 q-2 9 -8 10 q-6 -1 -8 -10z" fill="#FFFFFF" stroke="#E6E6EE" stroke-width=".6"/>
+      <ellipse cx="111" cy="25.5" rx="2.6" ry="1.6" fill="#FFFFFF"/>
+      <circle cx="110" cy="21.5" r="1.1" fill="#252D3D"/>
+      <circle cx="113.6" cy="24" r="1.6" fill="#F08E8E"/>
+      <!-- hat -->
+      <path d="M99 19 Q104 8 114 12 Q118 14 117 20z" fill="#D93A40"/>
+      <path d="M114 12 Q122 10 124 18" stroke="#D93A40" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="124.5" cy="19" r="3.2" fill="#FFFFFF"/>
+      <rect x="98" y="17.5" width="20" height="4.2" rx="2.1" fill="#FFFFFF"/>
+      <!-- arm holding reins -->
+      <path d="M112 36 Q118 38 121 40" stroke="#D93A40" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="121.5" cy="40" r="2.6" fill="#252D3D"/>
+    </g>
+    <!-- sleigh body -->
+    <path d="M30 34 q0 -6 6 -6 h10 v18 h56 q6 -14 18 -14 q8 0 8 6 q-2 18 -22 20 H44 q-14 0 -14 -14z" fill="url(#xs-sleigh)"/>
+    <path d="M40 50 h64" stroke="#F5C542" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <!-- GIFT BOX with ТТН V3 -->
+    <g>
+      <rect x="40" y="8" width="56" height="38" rx="5" fill="url(#xs-box)"/>
+      <rect x="40" y="8" width="56" height="9" rx="4" fill="#7E6AE3"/>
+      <rect x="65" y="8" width="6" height="38" fill="#AB9EFF"/>
+      <!-- bow -->
+      <path d="M68 8 q-12 -10 -16 -4 q-2 5 16 4z" fill="#AB9EFF" stroke="#8F80F0" stroke-width=".8"/>
+      <path d="M68 8 q12 -10 16 -4 q2 5 -16 4z" fill="#AB9EFF" stroke="#8F80F0" stroke-width=".8"/>
+      <circle cx="68" cy="7.5" r="2.6" fill="#C9BFFF"/>
+      <!-- label -->
+      <rect x="44" y="23" width="48" height="17" rx="4" fill="#FFFFFF"/>
+      <text x="68" y="35.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11.5" fill="#5B45C9">ТТН V3</text>
+    </g>
+  </g>
+
+  <!-- REINDEER (two, galloping) -->
+  <use href="#xs-deer" x="168" y="22"/>
+  <use href="#xs-deer" x="236" y="16"/>
+  <!-- Rudolph red nose on the leader -->
+  <circle cx="289" cy="25" r="2.6" fill="#E5484D"/><circle cx="288.2" cy="24.2" r=".8" fill="#FFB4B4"/>
+</svg>
+</button>
   </nav>
   <div class="spacer"></div>
+  <div class="snow" aria-hidden="true"><span class="flake" style="left:2%;top:6px;font-size:10px;animation-delay:0s;opacity:0.5">❄</span><span class="flake" style="left:9%;top:30px;font-size:8px;animation-delay:1.2s;opacity:0.4">❅</span><span class="flake" style="left:17%;top:12px;font-size:12px;animation-delay:0.4s;opacity:0.55">❆</span><span class="flake" style="left:31%;top:38px;font-size:9px;animation-delay:2s;opacity:0.4">❄</span><span class="flake" style="left:38%;top:8px;font-size:11px;animation-delay:0.8s;opacity:0.5">❅</span><span class="flake" style="left:46%;top:28px;font-size:8px;animation-delay:1.6s;opacity:0.35">❄</span><span class="flake" style="left:53%;top:10px;font-size:13px;animation-delay:0.2s;opacity:0.5">❆</span><span class="flake" style="left:60%;top:34px;font-size:9px;animation-delay:2.4s;opacity:0.4">❅</span><span class="flake" style="left:67%;top:14px;font-size:10px;animation-delay:1s;opacity:0.45">❄</span><span class="flake" style="left:74%;top:40px;font-size:8px;animation-delay:0.6s;opacity:0.35">❆</span><span class="flake" style="left:81%;top:8px;font-size:12px;animation-delay:1.8s;opacity:0.5">❄</span><span class="flake" style="left:88%;top:30px;font-size:9px;animation-delay:0.3s;opacity:0.4">❅</span><span class="flake" style="left:95%;top:12px;font-size:11px;animation-delay:2.2s;opacity:0.5">❆</span><span class="flake" style="left:99%;top:36px;font-size:8px;animation-delay:1.4s;opacity:0.35">❄</span></div>
 </header>
 
 <div class="layout">
