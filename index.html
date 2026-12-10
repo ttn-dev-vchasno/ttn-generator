@@ -1155,6 +1155,7 @@ function load(){ try { localStorage.removeItem(STORAGE_KEY); localStorage.remove
 function sample(){
   const now = new Date(); now.setSeconds(0, 0);
   const iso = localToIso(isoToLocal(now.toISOString()));
+  const isoOut = localToIso(isoToLocal(new Date(now.getTime() + 60 * 60000).toISOString()));
   return {
     ExchangedDocument: {
       ID: 'ТТН-000123', IssueDateTime: iso,
@@ -1180,7 +1181,13 @@ function sample(){
       SupplyChainItems: [
         { NatureIdentificationTransportCargo: 'Борошно пшеничне в/г', GrossWeightMeasure: 12000, InvoiceAmount: 120000, TariffQuantity: 8.33, GlobalID: '1101001500',
           TransportLogisticsPackage: { Type: 'Мішок', ItemQuantity: 240, TypeCode: 'BG' } }
-      ]
+      ],
+      PickUpTransportEvent: {
+        ActualOccurrenceDateTime: iso, ScheduledOccurrenceDateTime: isoOut,
+        Grossweight: 12000, Downtime: '00:30',
+        ConsignorTradeParty: [{ Name: 'Завідувач складу', PersonName: 'Іваненко Іван Іванович' }],
+        DriverTradeParty: [{ Name: 'Водій', PersonName: 'Петренко Петро Петрович', ID: '1234567890' }]
+      }
     }
   };
 }
